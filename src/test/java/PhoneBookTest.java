@@ -29,4 +29,22 @@ class PhoneBookTest {
 
         assertNull(phoneBook.findByNumber("+79000000002"));
     }
+
+    @Test
+    void findByNameReturnsMatchingNumber() {
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("Анна", "+79000000001");
+        phoneBook.add("Борис", "+79000000002");
+
+        assertEquals("+79000000002", phoneBook.findByName("Борис"));
+        assertEquals("+79000000001", phoneBook.findByName("Анна"));
+    }
+
+    @Test
+    void findByNameReturnsNullForUnknownName() {
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("Анна", "+79000000001");
+
+        assertNull(phoneBook.findByName("Борис"));
+    }
 }
