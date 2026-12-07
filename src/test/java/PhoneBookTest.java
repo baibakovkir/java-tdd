@@ -1,5 +1,9 @@
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -46,5 +50,26 @@ class PhoneBookTest {
         phoneBook.add("Анна", "+79000000001");
 
         assertNull(phoneBook.findByName("Борис"));
+    }
+
+    @Test
+    void printAllNamesPrintsNamesInAlphabeticalOrder() {
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("Вера", "+79000000003");
+        phoneBook.add("Анна", "+79000000001");
+        phoneBook.add("Борис", "+79000000002");
+
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        try (PrintStream capturedOut = new PrintStream(output, true, StandardCharsets.UTF_8)) {
+            System.setOut(capturedOut);
+            phoneBook.printAllNames();
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String newline = System.lineSeparator();
+        assertEquals("Анна" + newline + "Борис" + newline + "Вера" + newline,
+                output.toString(StandardCharsets.UTF_8));
     }
 }

@@ -19,4 +19,7 @@ public class PhoneBook {
     public String findByName(String name) {
         return numbersByName.get(name);
     }
+
+    public void printAllNames() {
+    }
 }
