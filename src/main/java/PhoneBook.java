@@ -21,5 +21,6 @@ public class PhoneBook {
     }
 
     public void printAllNames() {
+        numbersByName.keySet().forEach(System.out::println);
     }
 }
