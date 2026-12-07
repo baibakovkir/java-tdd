@@ -8,4 +8,8 @@ public class PhoneBook {
         numbersByName.put(name, number);
         return numbersByName.size();
     }
+
+    public String findByNumber(String number) {
+        return null;
+    }
 }
